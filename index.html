@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Yaseen Ahmed Qaseem | الملف الشخصي</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-black: #050505;
+      --bg-card: #101012;
+      --gold: #E8A62F;
+      --gold-dark: #C9871A;
+      --gold-soft: #FFE9B3;
+      --text-main: #F5F5F7;
+      --text-muted: #B5B5BD;
+      --border-gold: rgba(232, 166, 47, 0.28);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background-color: var(--bg-black);
+      color: var(--text-main);
+      line-height: 1.8;
+      overflow-x: hidden;
+    }
+
+    /* الواجهة الأولى: خلفية سوداء والاسم بالعرض */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 40px 20px;
+      background:
+        radial-gradient(circle at center, rgba(232, 166, 47, 0.14) 0%, rgba(5, 5, 5, 0.96) 65%),
+        var(--bg-black);
+      position: relative;
+    }
+
+    .hero-name {
+      font-size: clamp(2.2rem, 7vw, 5.5rem);
+      font-weight: 900;
+      letter-spacing: 1px;
+      color: var(--gold);
+      text-shadow: 0 0 28px rgba(232, 166, 47, 0.25);
+      margin-bottom: 14px;
+      line-height: 1.25;
+    }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2.2vw, 1.35rem);
+      color: var(--gold-soft);
+      max-width: 740px;
+      margin-bottom: 36px;
+    }
+
+    .scroll-hint {
+      position: absolute;
+      bottom: 28px;
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      animation: pulse 1.8s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: translateY(0); opacity: 0.7; }
+      50% { transform: translateY(6px); opacity: 1; }
+    }
+
+    /* حاوية المحتوى */
+    .container {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 70px 20px 90px;
+    }
+
+    /* تأثير الظهور عند السكرول */
+    .reveal {
+      opacity: 0;
+      transform: translateY(34px);
+      transition: opacity 0.75s ease, transform 0.75s ease;
+    }
+
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .section-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-gold);
+      border-radius: 18px;
+      padding: 30px 26px;
+      margin-bottom: 28px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.45);
+    }
+
+    h2 {
+      color: var(--gold);
+      font-size: clamp(1.35rem, 3vw, 1.85rem);
+      margin-bottom: 16px;
+      border-right: 4px solid var(--gold);
+      padding-right: 12px;
+    }
+
+    p, li {
+      color: var(--text-main);
+      font-size: 1.05rem;
+    }
+
+    ul {
+      padding-right: 22px;
+      margin-top: 8px;
+    }
+
+    li {
+      margin-bottom: 8px;
+    }
+
+    .badge {
+      display: inline-block;
+      background: rgba(232, 166, 47, 0.14);
+      color: var(--gold);
+      border: 1px solid var(--border-gold);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+    }
+
+    .contact-phone {
+      margin-top: 12px;
+      font-size: 1.1rem;
+    }
+
+    .contact-phone a {
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .contact-phone a:hover {
+      text-decoration: underline;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--gold);
+      color: #090909;
+      font-weight: 700;
+      padding: 11px 22px;
+      border-radius: 10px;
+      transition: background 0.25s ease, transform 0.2s ease;
+    }
+
+    .btn:hover {
+      background: var(--gold-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-outline:hover {
+      background: rgba(232, 166, 47, 0.12);
+    }
+
+    footer {
+      text-align: center;
+      color: var(--text-muted);
+      padding: 28px 16px 40px;
+      font-size: 0.95rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body id="top">
+
+  <!-- الواجهة الأولى: خلفية سوداء والاسم بالعرض -->
+  <header class="hero">
+    <h1 class="hero-name">Yaseen Ahmed Qaseem</h1>
+    <p class="hero-sub">شهادة ICDL بتقدير Excellent • برمجة وتطوير مواقع • العربية، الإنجليزية، والألمانية</p>
+    <div class="scroll-hint">انزل لتحت (Scroll) عشان تشوف التفاصيل ↓</div>
+  </header>
+
+  <main class="container">
+
+    <!-- قسم الشهادات والإمكانيات -->
+    <section class="section-card reveal">
+      <span class="badge">الشهادات والإمكانيات</span>
+      <h2>ايه الشهادات وايه إمكانياتي؟</h2>
+      <p>
+        حاصل على شهادة <strong>ICDL</strong> المعتمدة بتقدير <strong>Excellent</strong> في أساسيات الحاسوب، نظام التشغيل،
+        <strong>Word</strong>، <strong>Excel</strong>، <strong>PowerPoint</strong>، <strong>Access</strong>، والإنترنت،
+        بالإضافة إلى كورس برمجة من منصة <strong>كيريو</strong>.
+      </p>
+      <ul>
+        <li><strong>اللغات:</strong> العربية، الإنجليزية، والألمانية.</li>
+        <li><strong>البرمجة والويب:</strong> إنشاء وتنسيق صفحات ومواقع إلكترونية بسيطة وعملية.</li>
+        <li><strong>تطبيقات الأوفيس:</strong> تنظيم الملفات والمستندات والعروض التقديمية وجداول البيانات باحترافية.</li>
+      </ul>
+    </section>
+
+    <!-- قسم الخدمات -->
+    <section class="section-card reveal">
+      <span class="badge">الخدمات</span>
+      <h2>ايه أقدر أساعدك بيه؟</h2>
+      <p>
+        أقدر أساعدك في إنشاء وتنسيق صفحات ومواقع بسيطة، إعداد وتنظيم ملفات ومستندات وجداول بيانات،
+        والعمل على مهام البرمجة الأساسية وإدارة المحتوى الرقمي بدقة وسرعة.
+      </p>
+    </section>
+
+    <!-- قسم التواصل -->
+    <section class="section-card reveal">
+      <span class="badge">التواصل والطلبات</span>
+      <h2>تواصل معايا</h2>
+      <p>متاح لأي مشروع أو طلب أو استفسار بخصوص المواقع، تنظيم الملفات، أو المهام الرقمية.</p>
+      <p class="contact-phone">
+        <strong>تليفون / واتساب:</strong> <a href="tel:+201115865521">01115865521</a>
+      </p>
+      <div class="actions">
+        <a class="btn" href="https://wa.me/201115865521" target="_blank" rel="noopener noreferrer">تواصل عبر واتساب</a>
+        <a class="btn btn-outline" href="tel:+201115865521">اتصال هاتفي</a>
+        <a class="btn btn-outline" href="https://www.instagram.com/yaseenahmedqaseem/" target="_blank" rel="noopener noreferrer">حساب إنستجرام</a>
+        <a class="btn btn-outline" href="#top">الرجوع للأعلى ↑</a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer>
+    © 2026 Yaseen Ahmed Qaseem — جميع الحقوق محفوظة
+  </footer>
+
+  <script>
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+
+    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
+  </script>
+</body>
+</html>
