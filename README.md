@@ -1,0 +1,5 @@
+# Cup Coffee - Demo Landing Page
+
+نموذج تجريبي لصفحة كافيه (كوب كافي / cup coffee) ضمن أعمالي، يعرض الأقسام الرئيسية للمنيو: Ice Drinks وBakery وHot Coffee.
+
+- النسخة المنشورة: https://sites.google.com/view/cup-coffee-demo/%D8%A7%D9%84%D8%B5%D9%81%D8%AD%D8%A9-%D8%A7%D9%84%D8%B1%D8%A6%D9%8A%D8%B3%D9%8A%D8%A9
