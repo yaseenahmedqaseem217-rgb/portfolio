@@ -19,7 +19,18 @@
       --text-muted: #B5B5BD;
       --border-gold: rgba(232, 166, 47, 0.28);
     }
-
+body.light-mode {
+  --bg-black: #f8fafc;
+  --bg-card: #ffffff;
+  --text-main: #0f172a;
+  --text-muted: #475569;
+  --gold: #c9871a;
+  --gold-soft: #92600e;
+  --border-gold: rgba(201, 135, 26, 0.35);
+}
+body.light-mode .hero {
+  background: radial-gradient(circle at center, rgba(232, 166, 47, 0.12) 0%, #f8fafc 70%), var(--bg-black);
+}
     * {
       box-sizing: border-box;
       margin: 0;
@@ -291,6 +302,7 @@
         <a class="btn btn-outline" href="https://www.instagram.com/yaseenahmedqaseem/" target="_blank" rel="noopener noreferrer">حساب إنستجرام</a>
         <a class="btn btn-outline" href="#top">الرجوع للأعلى ↑</a>
   <button type="button" class="btn btn-outline" id="copy-link-btn">نسخ رابط الصفحة</button>
+  <button type="button" class="btn btn-outline" id="theme-toggle">الوضع النهاري ☀️</button>      
 </div>
       </div>
     </section>
@@ -300,6 +312,7 @@
   <footer>
     © 2026 Yaseen Ahmed Qaseem — جميع الحقوق محفوظة
   </footer>
+
 <script>
   const observer = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
@@ -310,7 +323,18 @@
     });
   }, { threshold: 0.15 });
   document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-
+const themeBtn = document.getElementById('theme-toggle');
+if (localStorage.getItem('portfolio-theme') === 'light') {
+  document.body.classList.add('light-mode');
+  if (themeBtn) themeBtn.textContent = 'الوضع الليلي 🌙';
+}
+if (themeBtn) {
+  themeBtn.addEventListener('click', () => {
+    const isLight = document.body.classList.toggle('light-mode');
+    localStorage.setItem('portfolio-theme', isLight ? 'light' : 'dark');
+    themeBtn.textContent = isLight ? 'الوضع الليلي 🌙' : 'الوضع النهاري ☀️';
+  });
+}
   const videos = document.querySelectorAll('video');
   videos.forEach((video) => {
     video.addEventListener('play', () => {
@@ -332,6 +356,5 @@
     });
   }
 </script>
-  <script>
 </body>
 </html>
