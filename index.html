@@ -290,6 +290,8 @@
         <a class="btn btn-outline" href="tel:+201115865521">اتصال هاتفي</a>
         <a class="btn btn-outline" href="https://www.instagram.com/yaseenahmedqaseem/" target="_blank" rel="noopener noreferrer">حساب إنستجرام</a>
         <a class="btn btn-outline" href="#top">الرجوع للأعلى ↑</a>
+  <button type="button" class="btn btn-outline" id="copy-link-btn">نسخ رابط الصفحة</button>
+</div>
       </div>
     </section>
 
@@ -298,20 +300,38 @@
   <footer>
     © 2026 Yaseen Ahmed Qaseem — جميع الحقوق محفوظة
   </footer>
+<script>
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
+  const videos = document.querySelectorAll('video');
+  videos.forEach((video) => {
+    video.addEventListener('play', () => {
+      videos.forEach((other) => {
+        if (other !== video) other.pause();
+      });
+    });
+  });
+
+  const copyBtn = document.getElementById('copy-link-btn');
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(window.location.href);
+        const oldText = copyBtn.textContent;
+        copyBtn.textContent = 'تم النسخ';
+        setTimeout(() => { copyBtn.textContent = oldText; }, 1800);
+      } catch (e) {}
+    });
+  }
+</script>
   <script>
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('visible');
-          }
-        });
-      },
-      { threshold: 0.15 }
-    );
-
-    document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
-  </script>
 </body>
 </html>
